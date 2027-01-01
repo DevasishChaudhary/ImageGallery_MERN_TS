@@ -116,15 +116,15 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
       {/* stop clicks inside the card from reaching the background */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl"
+        className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl border-2 border-gray-600 bg-gray-900 p-4 sm:p-6 shadow-2xl"
       >
         {/* Header */}
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="text-xl font-bold text-gray-800">Upload Image</h2>
+          <h2 className="text-xl font-bold text-white">Upload Image</h2>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-full p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-800"
+            className="rounded-full p-2 text-gray-400 hover:bg-white/10 hover:text-white"
             title="Close"
           >
             <FaTimes />
@@ -132,7 +132,7 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
         </div>
 
         {error && (
-          <div className="mb-4 rounded-md bg-red-50 px-3 py-2 text-sm text-red-600">
+          <div className="mb-4 rounded-md bg-red-500/10 px-3 py-2 text-sm text-red-300">
             {error}
           </div>
         )}
@@ -162,13 +162,13 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
               onDrop={handleDrop}
               className={`flex h-40 sm:h-64 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed transition ${
                 dragging
-                  ? "border-purple-500 bg-purple-50"
-                  : "border-gray-300 bg-gray-50 hover:border-purple-400 hover:bg-purple-50"
+                  ? "border-gray-400 bg-gray-700"
+                  : "border-gray-600 bg-gray-800 hover:border-gray-400 hover:bg-gray-700"
               }`}
             >
-              <FaCloudUploadAlt className="mb-2 text-5xl text-purple-500" />
-              <p className="font-medium text-gray-700">Drag and drop an image here</p>
-              <p className="text-sm text-gray-500">or click to browse (max 5 MB)</p>
+              <FaCloudUploadAlt className="mb-2 text-5xl text-gray-300" />
+              <p className="font-medium text-white">Drag and drop an image here</p>
+              <p className="text-sm text-gray-400">or click to browse (max 5 MB)</p>
             </div>
           )}
 
@@ -192,23 +192,23 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
             value={title}
             onChange={(e) => setTitle(e.target.value)}
             required
-            className="w-full rounded-lg border border-gray-300 px-3 py-2.5 text-gray-800 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-200"
+            className="w-full rounded-lg border border-gray-600 bg-gray-800 px-3 py-2.5 text-white placeholder-gray-400 outline-none transition focus:border-gray-400 focus:ring-1 focus:ring-gray-400"
           />
 
           {/* Category chips */}
           {/* item is a Category (not just a string), so setCategory accepts it */}
           <div>
-            <p className="mb-2 text-sm font-medium text-gray-700">Category</p>
+            <p className="mb-2 text-sm font-medium text-gray-300">Category</p>
             <div className="flex flex-wrap gap-2">
               {CATEGORIES.map((item) => (
                 <button
                   type="button"
                   key={item}
                   onClick={() => setCategory(item)}
-                  className={`rounded-full px-4 py-1 text-sm capitalize transition ${
+                  className={`rounded-full border px-4 py-1 text-sm capitalize transition ${
                     category === item
-                      ? "bg-purple-600 text-white"
-                      : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+                      ? "border-gray-400 bg-gray-900 text-white"
+                      : "border-gray-600 bg-white/10 text-gray-200 hover:bg-white/20"
                   }`}
                 >
                   {item}
@@ -222,14 +222,14 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
             <button
               type="button"
               onClick={onClose}
-              className="rounded-lg bg-gray-100 px-4 py-2 text-gray-700 hover:bg-gray-200"
+              className="rounded-lg bg-white/10 px-4 py-2 text-gray-200 hover:bg-white/20"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={loading}
-              className="rounded-lg bg-gradient-to-r from-purple-600 to-blue-600 px-5 py-2 font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="rounded-lg bg-blue-600 px-5 py-2 font-semibold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading ? "Uploading..." : "Upload"}
             </button>
