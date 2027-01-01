@@ -59,47 +59,47 @@ const ProfilePage = () => {
 
   return (
     <div>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-[#12001f] text-white">
         {/* no props: this page has no search box and no upload button */}
         <Navbar />
 
-        <div className="mx-auto max-w-6xl p-6">
+        <div className="mx-auto max-w-6xl p-4 sm:p-6">
           {/* Profile header */}
           <div className="mb-6 flex items-center gap-4">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full bg-purple-600 text-2xl font-bold text-white">
+            <div className="flex shrink-0 h-16 w-16 items-center justify-center rounded-full border border-gray-600 bg-gray-900 text-2xl font-bold text-white">
               {user?.name.charAt(0).toUpperCase()}
             </div>
-            <div>
-              <h1 className="text-2xl font-bold">{user?.name}</h1>
-              <p className="text-gray-500">{user?.email}</p>
+            <div className="min-w-0">
+              <h1 className="break-words text-xl font-bold sm:text-2xl">{user?.name}</h1>
+              <p className="break-words text-gray-300">{user?.email}</p>
             </div>
           </div>
 
           {/* Tabs */}
-          <div>
+          <div className="mb-4 flex flex-wrap gap-2">
             <button
               onClick={() => setTab("uploads")}
-              className={`rounded-full px-4 py-1 ${
-                tab === "uploads" ? "bg-purple-600 text-white" : "bg-white hover:bg-gray-200"
+              className={`rounded-full border border-gray-600 px-4 py-1 ${
+                tab === "uploads" ? "bg-gray-900 text-white" : "bg-white/10 text-gray-200 hover:bg-white/20"
               }`}
             >
               My Uploads
             </button>
             <button
               onClick={() => setTab("saved")}
-              className={`rounded-full px-4 py-1 ${
-                tab === "saved" ? "bg-purple-600 text-white" : "bg-white hover:bg-gray-200"
+              className={`rounded-full border border-gray-600 px-4 py-1 ${
+                tab === "saved" ? "bg-gray-900 text-white" : "bg-white/10 text-gray-200 hover:bg-white/20"
               }`}
             >
               Saved
             </button>
           </div>
 
-          {error && <p className="mb-4 text-red-500">{error}</p>}
-          {loading && <p className="text-gray-500">Loading...</p>}
+          {error && <p className="mb-4 text-red-300">{error}</p>}
+          {loading && <p className="text-gray-300">Loading...</p>}
 
           {!loading && images.length === 0 && !error && (
-            <p className="text-gray-500">
+            <p className="text-gray-300">
               {tab === "uploads"
                 ? "You haven't uploaded any images yet."
                 : "You haven't saved any images yet."}

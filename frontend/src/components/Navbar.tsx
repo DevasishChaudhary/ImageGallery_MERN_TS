@@ -25,16 +25,16 @@ const Navbar = ({ searchQuery, onSearchChange, onUploadClick }: NavbarProps) => 
 
   return (
     <div>
-      <nav className="flex items-center justify-between gap-4 bg-gray-900 px-6 py-3 text-white ">
+      <nav className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-gray-600 bg-gray-900 px-4 py-3 sm:px-6 text-white">
         {/* Logo */}
-        <Link to="/imagegallery" className="flex items-center gap-2 text-xl font-bold">
-          <FaCamera /> ImageGallery
+        <Link to="/imagegallery" aria-label="ImageGallery" className="flex items-center gap-2 text-xl font-bold">
+          <FaCamera /> <span className="hidden min-[400px]:inline">ImageGallery</span>
         </Link>
 
         {/* Search box: only on pages that pass onSearchChange */}
         {/* after "onSearchChange &&" TypeScript knows the function exists, so we can call it */}
         {onSearchChange && (
-          <div className="relative w-full max-w-md">
+          <div className="relative order-last w-full md:order-none md:w-auto md:max-w-md md:flex-1">
             {/* magnifier icon */}
             <FaSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
 
@@ -46,7 +46,7 @@ const Navbar = ({ searchQuery, onSearchChange, onUploadClick }: NavbarProps) => 
               onChange={(e) => onSearchChange(e.target.value)}
               className="w-full rounded-full bg-gray-800 py-2 pl-10 pr-10 text-white
                          placeholder-gray-400 outline-none ring-1 ring-gray-700
-                         transition focus:bg-gray-700 focus:ring-2 focus:ring-purple-500"
+                         transition focus:bg-gray-700 focus:ring-2 focus:ring-gray-400"
             />
 
             {/* clear button: only when there is text */}
@@ -63,14 +63,15 @@ const Navbar = ({ searchQuery, onSearchChange, onUploadClick }: NavbarProps) => 
           </div>
         )}
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2 sm:gap-4">
           {/* Upload button: only on pages that pass onUploadClick */}
           {onUploadClick && (
             <button
               onClick={onUploadClick}
-              className="flex items-center gap-2 rounded-md bg-blue-600 px-3 py-1.5 hover:bg-blue-700"
+              aria-label="Upload"
+              className="flex items-center gap-2 rounded-md bg-blue-600 px-3 py-2.5 sm:py-1.5 hover:bg-blue-700"
             >
-              <FaUpload /> Upload
+              <FaUpload /> <span className="hidden sm:inline">Upload</span>
             </button>
           )}
 
@@ -85,7 +86,7 @@ const Navbar = ({ searchQuery, onSearchChange, onUploadClick }: NavbarProps) => 
 
           <button
             onClick={handleLogout}
-            className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-md"
+            className="bg-red-500 hover:bg-red-600 text-white px-3 py-2 sm:px-4 rounded-md"
           >
             Logout
           </button>

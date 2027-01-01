@@ -75,7 +75,7 @@ const ImageCard = ({ image, onDelete, onSaveChange }: ImageCardProps) => {
 
   return (
     <div>
-      <div className="overflow-hidden rounded-lg bg-white shadow">
+      <div className="overflow-hidden rounded-lg border-2 border-gray-600 bg-gray-900 text-white shadow">
         {/* Picture */}
         <img
           src={getImageUrl(image.filename)}
@@ -85,15 +85,15 @@ const ImageCard = ({ image, onDelete, onSaveChange }: ImageCardProps) => {
 
         <div className="p-4 space-y-2">
           {/* Title + category */}
-          <div className="flex items-center justify-between">
-            <h3 className="font-semibold">{image.title}</h3>
-            <span className="rounded-full bg-gray-200 px-2 py-0.5 text-xs capitalize">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="min-w-0 break-words font-semibold">{image.title}</h3>
+            <span className="shrink-0 rounded-full bg-gray-700 px-2 py-0.5 text-xs capitalize">
               {image.category}
             </span>
           </div>
 
           {/* Uploader */}
-          <p className="text-sm text-gray-500">by {image.userId?.name}</p>
+          <p className="text-sm text-gray-400">by {image.userId?.name}</p>
 
           {/* Buttons */}
           <div className="mt-2 flex items-center justify-between">
@@ -103,8 +103,8 @@ const ImageCard = ({ image, onDelete, onSaveChange }: ImageCardProps) => {
               className="flex items-center gap-1 text-xl transition hover:scale-110"
               title="Like"
             >
-              {isLiked ? <FaHeart className="text-red-500" /> : <FaRegHeart className="text-gray-600" />}
-              <span className="text-sm text-gray-700">{likes.length}</span>
+              {isLiked ? <FaHeart className="text-red-500" /> : <FaRegHeart className="text-gray-300" />}
+              <span className="text-sm text-gray-300">{likes.length}</span>
             </button>
 
             {/* Save */}
@@ -113,13 +113,13 @@ const ImageCard = ({ image, onDelete, onSaveChange }: ImageCardProps) => {
               className="text-xl transition hover:scale-110"
               title="Save"
             >
-              {isSaved ? <FaBookmark className="text-purple-600" /> : <FaRegBookmark className="text-gray-600" />}
+              {isSaved ? <FaBookmark className="text-purple-400" /> : <FaRegBookmark className="text-gray-300" />}
             </button>
 
             {/* Download */}
             <button
               onClick={handleDownload}
-              className="text-xl text-gray-600 transition hover:scale-110 hover:text-blue-600"
+              className="text-xl text-gray-300 transition hover:scale-110 hover:text-blue-400"
               title="Download"
             >
               <FaDownload />
@@ -128,11 +128,11 @@ const ImageCard = ({ image, onDelete, onSaveChange }: ImageCardProps) => {
             {/* Comments ("open" is the current value, TypeScript knows it is a boolean) */}
             <button
               onClick={() => setShowComments((open) => !open)}
-              className="flex items-center gap-1 text-xl text-gray-600 transition hover:scale-110"
+              className="flex items-center gap-1 text-xl text-gray-300 transition hover:scale-110"
               title="Comments"
             >
               <FaRegComment />
-              <span className="text-sm text-gray-700">{commentCount}</span>
+              <span className="text-sm text-gray-300">{commentCount}</span>
             </button>
 
             {/* Delete: only my own images, and only if the page passes onDelete */}

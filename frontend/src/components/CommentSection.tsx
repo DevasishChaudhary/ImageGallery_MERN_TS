@@ -71,8 +71,8 @@ const CommentSection = ({ imageId, onCountChange }: CommentSectionProps) => {
   };
 
   return (
-    <div className="mt-3 border-t pt-3">
-      {error && <p className="mb-2 text-sm text-red-500">{error}</p>}
+    <div className="mt-3 border-t border-gray-600 pt-3">
+      {error && <p className="mb-2 text-sm text-red-400">{error}</p>}
 
       {/* Add comment */}
       <form onSubmit={handleAdd} className="mb-3 flex gap-2">
@@ -82,7 +82,7 @@ const CommentSection = ({ imageId, onCountChange }: CommentSectionProps) => {
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={500}
-          className="flex-1 rounded-md border px-2 py-1 text-sm"
+          className="min-w-0 flex-1 rounded-md border border-gray-600 px-2 py-1 text-base lg:text-sm"
         />
         <button
           type="submit"
@@ -95,13 +95,13 @@ const CommentSection = ({ imageId, onCountChange }: CommentSectionProps) => {
       {/* List */}
       <div className="max-h-48 space-y-2 overflow-y-auto">
         {comments.length === 0 && (
-          <p className="text-sm text-gray-500">No comments yet. Be the first!</p>
+          <p className="text-sm text-gray-400">No comments yet. Be the first!</p>
         )}
 
         {/* "comment" needs no type: TypeScript knows it is an IComment from the state */}
         {comments.map((comment) => (
           <div key={comment._id} className="flex items-start justify-between gap-2 text-sm">
-            <p>
+            <p className="min-w-0 break-words">
               <span className="font-semibold">{comment.userId?.name}: </span>
               {comment.text}
             </p>
@@ -110,7 +110,7 @@ const CommentSection = ({ imageId, onCountChange }: CommentSectionProps) => {
             {comment.userId?._id === user?.id && (
               <button
                 onClick={() => handleDelete(comment._id)}
-                className="text-xs text-red-500 hover:underline"
+                className="text-xs text-red-400 hover:underline"
               >
                 Delete
               </button>

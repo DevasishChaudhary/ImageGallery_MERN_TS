@@ -116,7 +116,7 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
       {/* stop clicks inside the card from reaching the background */}
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-lg rounded-2xl bg-white p-6 shadow-2xl"
+        className="max-h-full w-full max-w-lg overflow-y-auto rounded-2xl bg-white p-4 sm:p-6 shadow-2xl"
       >
         {/* Header */}
         <div className="mb-4 flex items-center justify-between">
@@ -141,7 +141,7 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
           {/* Drop zone / preview */}
           {preview ? (
             <div className="relative overflow-hidden rounded-xl">
-              <img src={preview} alt="Preview" className="h-64 w-full object-cover" />
+              <img src={preview} alt="Preview" className="h-40 sm:h-64 w-full object-cover" />
               <button
                 type="button"
                 onClick={() => setFile(null)}
@@ -160,7 +160,7 @@ const UploadModal = ({ onClose, onUploaded }: UploadModalProps) => {
               }}
               onDragLeave={() => setDragging(false)}
               onDrop={handleDrop}
-              className={`flex h-64 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed transition ${
+              className={`flex h-40 sm:h-64 cursor-pointer flex-col items-center justify-center rounded-xl border-2 border-dashed transition ${
                 dragging
                   ? "border-purple-500 bg-purple-50"
                   : "border-gray-300 bg-gray-50 hover:border-purple-400 hover:bg-purple-50"

@@ -42,7 +42,7 @@ const ImageGalleryPage = () => {
   }, [searchQuery, category, reloadKey]);
 
   return (
-    <div>
+    <div className="min-h-screen bg-[#12001f]">
       <div>
         {/* setSearchQuery fits onSearchChange, because both receive a string */}
         <Navbar
@@ -51,19 +51,19 @@ const ImageGalleryPage = () => {
           onUploadClick={() => setShowModal(true)}
         />
 
-        <div>
+        <div className="p-4">
           {/* Category buttons */}
           {/* "as const" keeps the exact words. Without it item would be "any string",
               and setCategory(item) would give an error */}
-          <div>
+          <div className="mb-4 flex flex-wrap gap-2">
             {(["all", ...CATEGORIES] as const).map((item) => (
               <button
                 key={item}
                 onClick={() => setCategory(item)}
-                className={`rounded-full px-4 py-1 capitalize ${
+                className={`rounded-full border border-gray-600 px-4 py-1 capitalize ${
                   category === item
-                    ? "bg-purple-600 text-white"
-                    : "bg-white text-gray-700 hover:bg-gray-200"
+                    ? "bg-gray-900 text-white"
+                    : "bg-white/10 text-gray-200 hover:bg-white/20"
                 }`}
               >
                 {item}
@@ -71,16 +71,16 @@ const ImageGalleryPage = () => {
             ))}
           </div>
 
-          {error && <p className="mb-4 text-red-500">{error}</p>}
-          {loading && <p className="text-gray-500">Loading...</p>}
+          {error && <p className="mb-4 text-red-300">{error}</p>}
+          {loading && <p className="text-gray-300">Loading...</p>}
 
           {!loading && images.length === 0 && !error && (
-            <p className="text-gray-500">No images found.</p>
+            <p className="text-gray-300">No images found.</p>
           )}
 
           {/* Image grid */}
-          <div className="mx-auto max-w-2l p-2">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
               {/* no onDelete here, so the cards show no Delete button on this page */}
               {images.map((image) => (
                 <ImageCard key={image._id} image={image} />
